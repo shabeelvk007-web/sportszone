@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<!-- saved from url=(0033)http://127.0.0.1:5500/nindex.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SportsZone</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      color: white;
+    }
+
+    .login-page {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-container {
+      background: white;
+      color: #1a1a2e;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      width: 350px;
+      text-align: center;
+    }
+
+    .logo {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 15px;
+      border-radius: 50%;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #00b894;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    button:hover {
+      background-color: #00a085;
+    }
+
+    .forgot {
+      display: block;
+      margin-top: 15px;
+      color: #007bff;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .players-section {
+      display: none;
+      padding: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .players-section h2 {
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 20px;
+      color: #00b894;
+    }
+
+    /* Tab Buttons */
+    .tab-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .tab-btn {
+      padding: 12px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: #00b894;
+      color: white;
+    }
+
+    .tab-btn.active {
+      background-color: #007bff;
+    }
+
+    .players-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .player-card {
+      background: white;
+      color: #1a1a2e;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .player-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+
+    .player-card h3 {
+      padding: 15px 15px 5px;
+      margin: 0;
+      font-size: 22px;
+      color: #1a1a2e;
+    }
+
+    .player-card .info {
+      padding: 0 15px 15px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .player-card .club {
+      font-weight: bold;
+      color: #007bff;
+      padding: 0 15px 15px;
+    }
+
+    .sport-section {
+      display: none;
+    }
+
+    .sport-section.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Page -->
+  <div id="loginPage" class="login-page" style="display: none;">
+    <div class="login-container">
+      <img src="./NEW SportsZone_files/d864803beab64c80eedf2a4b5e6a1e9c.jpg" alt="SportsZone Logo" class="logo">
+      <h1>SportsZone</h1>
+      <p>Login to start</p>
+
+      <form id="loginForm">
+        <input type="text" id="username" placeholder="Username" required="">
+        <input type="password" id="password" placeholder="Password" required="">
+        <div id="errorMsg" class="error" style="display: none;"></div>
+        <button type="submit">Login</button>
+      </form>
+
+      <a href="http://127.0.0.1:5500/nindex.html#" class="forgot">Forgot Password?</a>
+    </div>
+  </div>
+
+  <!-- TOP PLAYERS Section -->
+  <div id="playersSection" class="players-section" style="display: block;">
+    <h2>🏆 TOP PLAYERS</h2>
+
+    <!-- Tab Buttons -->
+    <div class="tab-buttons">
+      <button class="tab-btn active" onclick="showSport(&#39;football&#39;)">Football</button>
+      <button class="tab-btn" onclick="showSport(&#39;cricket&#39;)">Cricket</button>
+    </div>
+
+    <!-- Football Players -->
+    <div id="football" class="sport-section active">
+      <div class="players-grid">
+        <!-- Ronaldo -->
+        <div class="player-card">
+          <img src="./NEW SportsZone_files/1ad14330-51f3-11f0-a905-01a82a8086fe.jpg" alt="Cristiano Ronaldo">
+          <h3>Cristiano Ronaldo</h3>
+          <p class="club">Club: Al-Nassr</p>
+          <div class="info">One of the greatest footballers of all time. 5-time Ballon d'Or winner.</div>
+        </div>
+
+        <!-- Messi -->
+        <div class="player-card">
+          <img src="./NEW SportsZone_files/OIP.Owiq-7hsMkDp_8N5vgyTZwHaEK" alt="Lionel Messi">
+          <h3>Lionel Messi</h3>
+          <p class="club">Club: Inter Miami</p>
+          <div class="info">8-time Ballon d'Or winner and World Cup champion.</div>
+        </div>
+
+        <!-- Neymar -->
+        <div class="player-card">
+          <img src="./NEW SportsZone_files/neymar-celebrates-a-goal-for-al-hilal.jpg" alt="Neymar Jr">
+          <h3>Neymar Jr</h3>
+          <p class="club">Club: Al-Hilal</p>
+          <div class="info">Brazilian star known for his incredible dribbling skills.</div>
+        </div>
+
+        <!-- Mbappé -->
+        <div class="player-card">
+          <img src="./NEW SportsZone_files/kyliann-mbappe-real-madrid.jpg" alt="Kylian Mbappé">
+          <h3>Kylian Mbappé</h3>
+          <p class="club">Club: Real Madrid</p>
+          <div class="info">World Cup winner and one of the fastest players in the world.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cricket Players -->
+    <div id="cricket" class="sport-section">
+      <div class="players-grid">
+        <!-- Virat Kohli -->
+        <div class="player-card">
+          <img src="https://images.unsplash.com/photo-1593349480506-843bb6c5e1c4?w=600" alt="Virat Kohli">
+          <h3>Virat Kohli</h3>
+          <p class="club">Team: India</p>
+          <div class="info">One of the greatest batsmen of his generation. Former captain of India.</div>
+        </div>
+
+        <!-- Babar Azam -->
+        <div class="player-card">
+          <img src="https://images.unsplash.com/photo-1593349480506-843bb6c5e1c4?w=600" alt="Babar Azam">
+          <h3>Babar Azam</h3>
+          <p class="club">Team: Pakistan</p>
+          <div class="info">Current captain of Pakistan. Known for his elegant batting style.</div>
+        </div>
+
+        <!-- Jos Buttler -->
+        <div class="player-card">
+          <img src="https://images.unsplash.com/photo-1593349480506-843bb6c5e1c4?w=600" alt="Jos Buttler">
+          <h3>Jos Buttler</h3>
+          <p class="club">Team: England</p>
+          <div class="info">Explosive white-ball batsman and wicket-keeper for England.</div>
+        </div>
+
+        <!-- Rohit Sharma -->
+        <div class="player-card">
+          <img src="https://images.unsplash.com/photo-1593349480506-843bb6c5e1c4?w=600" alt="Rohit Sharma">
+          <h3>Rohit Sharma</h3>
+          <p class="club">Team: India</p>
+          <div class="info">Captain of India. Known for his powerful hitting and record-breaking performances.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const errorMsg = document.getElementById('errorMsg');
+    const loginPage = document.getElementById('loginPage');
+    const playersSection = document.getElementById('playersSection');
+
+    const validUsers = {
+      "admin": "123456",
+      "742": "742@247",
+      "messi": "123456",
+      "neymar": "123456",
+      "mbappe": "123456",
+      "user1": "123456",
+      "player": "123456",
+      "guest": "123456"
+    };
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      errorMsg.style.display = 'none';
+
+      if (validUsers[username] && validUsers[username] === password) {
+        loginPage.style.display = 'none';
+        playersSection.style.display = 'block';
+      } else {
+        errorMsg.textContent = 'Invalid username or password';
+        errorMsg.style.display = 'block';
+      }
+    });
+
+    // Function to switch between Football and Cricket
+    function showSport(sport) {
+      // Hide all sport sections
+      document.getElementById('football').classList.remove('active');
+      document.getElementById('cricket').classList.remove('active');
+
+      // Show selected sport
+      document.getElementById(sport).classList.add('active');
+
+      // Update active button style
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+  </script>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+</body></html>
